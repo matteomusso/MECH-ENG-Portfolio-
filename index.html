@@ -515,7 +515,7 @@ document.addEventListener("click",e=>{
 });
 pd.addEventListener("close",()=>{history.replaceState(null,"","#projects");lastBtn&&lastBtn.focus()});
 
-const R=SITE.resumePdf, RV="20261219", RQ=R+"?v="+RV, dl=$("#dl");
+const R=SITE.resumePdf, RV="20261219b", RQ=R+"?v="+RV, dl=$("#dl");
 function resumeImg(){
   const box=$("#rbox"), b=R.replace(/\.pdf$/i,""), frame=()=>{box.innerHTML=`<iframe src="${esc(RQ)}#view=FitH&toolbar=0&navpanes=0" title="Matteo Musso resume"></iframe>`};
   box.innerHTML=`<a href="${esc(RQ)}" target="_blank" rel="noopener" class="rimg"><picture><source srcset="${esc(b)}.webp?v=${RV}" type="image/webp"><img src="${esc(b)}.jpg?v=${RV}" alt="Matteo Musso resume" width="1700" height="2200" loading="lazy" decoding="async"></picture></a>`;
