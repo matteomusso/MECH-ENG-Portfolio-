@@ -515,14 +515,14 @@ document.addEventListener("click",e=>{
 });
 pd.addEventListener("close",()=>{history.replaceState(null,"","#projects");lastBtn&&lastBtn.focus()});
 
-const R=SITE.resumePdf, dl=$("#dl");
+const R=SITE.resumePdf, RV="20261219", RQ=R+"?v="+RV, dl=$("#dl");
 function resumeImg(){
-  const box=$("#rbox"), b=R.replace(/\.pdf$/i,""), frame=()=>{box.innerHTML=`<iframe src="${esc(R)}#view=FitH&toolbar=0&navpanes=0" title="Matteo Musso resume"></iframe>`};
-  box.innerHTML=`<a href="${esc(R)}" target="_blank" rel="noopener" class="rimg"><picture><source srcset="${esc(b)}.webp" type="image/webp"><img src="${esc(b)}.jpg" alt="Matteo Musso resume" width="1700" height="2200" loading="lazy" decoding="async"></picture></a>`;
+  const box=$("#rbox"), b=R.replace(/\.pdf$/i,""), frame=()=>{box.innerHTML=`<iframe src="${esc(RQ)}#view=FitH&toolbar=0&navpanes=0" title="Matteo Musso resume"></iframe>`};
+  box.innerHTML=`<a href="${esc(RQ)}" target="_blank" rel="noopener" class="rimg"><picture><source srcset="${esc(b)}.webp?v=${RV}" type="image/webp"><img src="${esc(b)}.jpg?v=${RV}" alt="Matteo Musso resume" width="1700" height="2200" loading="lazy" decoding="async"></picture></a>`;
   const im=box.querySelector("img"); im.onerror=frame;
 }
 function showResume(ok){
-  if(ok){dl.href=R;dl.setAttribute("download","Matteo-Musso-Resume.pdf");dl.removeAttribute("aria-disabled");$("#newtab").href=R;$("#newtab").hidden=false;resumeImg()}
+  if(ok){dl.href=RQ;dl.setAttribute("download","Matteo-Musso-Resume.pdf");dl.removeAttribute("aria-disabled");$("#newtab").href=RQ;$("#newtab").hidden=false;resumeImg()}
   else{dl.href="#resume";dl.removeAttribute("download");dl.setAttribute("aria-disabled","true");$("#newtab").hidden=true;$("#rbox").innerHTML=`<div class="empty"><h3 style="font-size:26px;margin-bottom:10px">Resume not added yet</h3><p>Put your PDF in the <code>resume</code> folder and name it <code>Matteo-Musso-Resume.pdf</code>. It will show here and the Download button will work automatically.</p></div>`}}
 showResume(false);
 fetch(R,{method:"HEAD"}).then(r=>showResume(r.ok&&/pdf/i.test(r.headers.get("content-type")||""))).catch(()=>showResume(location.protocol==="file:"));
